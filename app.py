@@ -12,7 +12,6 @@ from config import (
     PAGE_TITLE,
     PAGE_ICON,
     LAYOUT,
-    SIDEBAR_STATE,
 )
 
 from components.form import render_form
