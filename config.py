@@ -1,152 +1,167 @@
 """
 config.py
 
-Global configuration for the Remarks Generator application.
+Application configuration and dropdown options.
 """
 
-from pathlib import Path
-import json
-import streamlit as st
-
-
-# ======================================================
-# APPLICATION INFORMATION
-# ======================================================
+# ==========================================================
+# APPLICATION
+# ==========================================================
 
 APP_NAME = "Remarks Generator"
-
 APP_VERSION = "1.0.0"
 
 PAGE_TITLE = "Remarks Generator"
-
 PAGE_ICON = "📝"
 
 LAYOUT = "wide"
+SIDEBAR_STATE = "expanded"
 
+# ==========================================================
+# OPTIONS
+# ==========================================================
 
-# ======================================================
-# DIRECTORY PATHS
-# ======================================================
+OPTIONS = {
 
-BASE_DIR = Path(__file__).resolve().parent
+    "repo_type": [
+        "-- Select REPO Type --",
+        "REPO AI",
+        "Endorsed"
+    ],
 
-DATA_DIR = BASE_DIR / "data"
+    "ptp_payment": [
+        "-- Select PTP / Payment --",
+        "Yes",
+        "No"
+    ],
 
-ASSETS_DIR = BASE_DIR / "assets"
+    "reason_for_delinquency": [
 
-OPTIONS_FILE = DATA_DIR / "options.json"
+        "-- Select Reason for Delinquency --",
 
+        "ADA related (unenrolled; late; pending)",
+        "Assumed balance/Pasalo scheme/Unit pawned",
+        "Business bankruptcy /closure",
+        "Business slowdown (temporary problem)",
+        "Calamity/Natural disasters",
+        "Claiming paid (subject to TFS investigation)",
+        "Client and/or Family Migration",
+        "Client not around (subject for revisit at least 3x)",
+        "Commission-based income (delayed commission or low sales)",
+        "Convicted with criminal act",
+        "Death of family member/relative",
+        "Deceased client",
+        "Deceived by sales agent (not amenable to the contract)",
+        "Delayed remittance",
+        "Delayed salary",
+        "Digicars scam",
+        "Due to Pandemic/Covid",
+        "Forgot due date",
+        "Fraud transaction (confirmed)",
+        "Grab franchise problem (rejected/delayed)",
+        "HPG Apprehended/recovered unit",
+        "Insurance-related (with pending issue)",
+        "Jobless (due to regular retirement)",
+        "Jobless (lost job; laid-off)",
+        "Jobless (still looking for a new job)",
+        "Loan accommodation (Labas Casa)",
+        "LTO Apprehended unit (colorum operation)",
+        "Marital problem",
+        "MCARS Pasalo",
+        "Medical or health issues (borrower/co-maker)",
+        "Medical or health issues (family member/relative)",
+        "Misposted or unposted payment (not yet reflected in account)",
+        "Moratorium related (BARO; typhoon)",
+        "Moved-out (confirmed by valid informant/s)",
+        "Muslim scam",
+        "No Capacity to Pay (insufficient salary, insufficient business income)",
+        "Paid to the dealer (indicate dealer name)",
+        "Paydate and due date mis-match",
+        "PDC related (ran out; lost in transit; technical)",
+        "Refuse to pay",
+        "Rent-Sangla",
+        "Rent-Tangay",
+        "Restricted or high risk area (unserviceable)",
+        "Suspected/possible fraud",
+        "The Ark scam",
+        "Total wreck w/o Insurance",
+        "Total wreck with Insurance",
+        "Unknown borrower to area/neighborhood (confirmed by valid informant/s)",
+        "Unknown business/company employer",
+        "Unlocated address (employer or business address)",
+        "Unlocated address (home address)",
+        "Unregistered borrower in the barangay (confirmed by valid informant/s)",
+        "Unregistered business/company/fly by night/transient business",
+        "Victim of fraud/scam",
+        "Others - please specify",
+        "None"
+    ],
 
-# ======================================================
-# LOAD OPTIONS JSON
-# ======================================================
+    "informant": [
+        "-- Select Informant --",
+        "CLIENT",
+        "COMAKER",
+        "THIRD PARTY"
+    ],
 
-@st.cache_data(show_spinner=False)
-def load_options():
+    "identifier": [
+        "-- Select Identifier --",
+        "POS PRI",
+        "POS SEC",
+        "POS TER",
+        "POS NEW",
+        "REFUSED TO GAVE POS ADDRESS"
+    ],
 
-    """
-    Loads dropdown values from options.json
-    """
+    "client_type": [
+        "-- Select Type of Client --",
+        "Controller",
+        "Analyzer",
+        "Promoter",
+        "Supporter"
+    ],
 
-    if not OPTIONS_FILE.exists():
+    "attribute": [
+        "-- Select Attribute --",
+        "[INB]",
+        "[OBD]"
+    ],
 
-        raise FileNotFoundError(
-            f"Missing options file: {OPTIONS_FILE}"
-        )
+    "mode_of_payment": [
+        "-- Select Mode of Payment --",
+        "ADA",
+        "BILLS PAYMENT",
+        "PDC"
+    ],
 
-    with open(
-        OPTIONS_FILE,
-        "r",
-        encoding="utf-8"
-    ) as file:
-
-        return json.load(file)
-
-
-OPTIONS = load_options()
-
-
-# ======================================================
-# DEFAULT SESSION VALUES
-# ======================================================
-
-DEFAULTS = {
-
-    "repo_type": "Endorsed",
-
-    "ptp_payment": "No",
-
-    "reason_for_delinquency": "None",
-
-    "informant": "CLIENT",
-
-    "informant_name": "",
-
-    "identifier": "POS PRI",
-
-    "client_type": "None",
-
-    "attribute": "[INB]",
-
-    "remarks": "",
-
-    "scanned_address": "",
-
-    "mode_of_payment": "ADA",
-
-    "negotiation_type": "PTP",
-
-    "generated": ""
+    "negotiation_type": [
+        "-- Select Negotiation Type --",
+        "PTVS",
+        "UPDATING",
+        "PAYOFF",
+        "PTP"
+    ]
 
 }
 
+# ==========================================================
+# DEFAULT VALUES
+# ==========================================================
 
-# ======================================================
-# UI SETTINGS
-# ======================================================
+DEFAULTS = {
 
-TEXTAREA_HEIGHT = 180
+    "repo_type": OPTIONS["repo_type"][0],
+    "ptp_payment": OPTIONS["ptp_payment"][0],
+    "reason_for_delinquency": OPTIONS["reason_for_delinquency"][0],
+    "informant": OPTIONS["informant"][0],
+    "identifier": OPTIONS["identifier"][0],
+    "client_type": OPTIONS["client_type"][0],
+    "attribute": OPTIONS["attribute"][0],
+    "mode_of_payment": OPTIONS["mode_of_payment"][0],
+    "negotiation_type": OPTIONS["negotiation_type"][0],
 
-PREVIEW_HEIGHT = 300
+    "remarks": "",
+    "informant_name": "",
+    "scanned_address": ""
 
-MAX_REMARK_LENGTH = 5000
-
-
-# ======================================================
-# COLORS
-# ======================================================
-
-PRIMARY = "#0F62FE"
-
-SUCCESS = "#198754"
-
-WARNING = "#FF9800"
-
-ERROR = "#DC3545"
-
-BACKGROUND = "#F8F9FA"
-
-
-# ======================================================
-# LABELS
-# ======================================================
-
-COPY_BUTTON_TEXT = "📋 Copy Remarks"
-
-CLEAR_BUTTON_TEXT = "🗑 Clear Form"
-
-
-# ======================================================
-# HELPER FUNCTIONS
-# ======================================================
-
-def get_options(category):
-
-    """
-    Returns dropdown values from options.json.
-
-    Example:
-        get_options("informant")
-    """
-
-    return OPTIONS.get(category, [])
+}

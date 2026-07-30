@@ -1,7 +1,7 @@
 """
 app.py
 
-Main application entry point.
+Main application.
 """
 
 import streamlit as st
@@ -11,163 +11,90 @@ from config import (
     APP_VERSION,
     PAGE_TITLE,
     PAGE_ICON,
-    LAYOUT
-)
-
-from utils.helpers import (
-    initialize_session,
-    reset_form
+    LAYOUT,
+    SIDEBAR_STATE,
 )
 
 from components.form import render_form
-
 from components.preview import render_preview
+from PIL import Image
 
-
-# =====================================================
+# ==========================================
 # PAGE CONFIG
-# =====================================================
+# ==========================================
 
 st.set_page_config(
     page_title=PAGE_TITLE,
     page_icon=PAGE_ICON,
-    layout=LAYOUT
+    layout=LAYOUT,
+    initial_sidebar_state=SIDEBAR_STATE,
 )
 
+# ==========================================
+# SESSION STATE
+# ==========================================
 
-# =====================================================
-# INITIALIZE SESSION
-# =====================================================
+if "generated" not in st.session_state:
+    st.session_state.generated = ""
 
-initialize_session()
-
-
-# =====================================================
+# ==========================================
 # CUSTOM CSS
-# =====================================================
+# ==========================================
 
 st.markdown(
     """
-    <style>
+<style>
 
-    .block-container {
+.block-container{
+    padding-top:1.5rem;
+    padding-bottom:2rem;
+}
 
-        padding-top:1.5rem;
+div[data-testid="stTextArea"] textarea{
+    font-size:14px;
+}
 
-        padding-bottom:1rem;
-
-    }
-
-
-    h1 {
-
-        font-size:32px;
-
-    }
-
-
-    .stButton button {
-
-        width:100%;
-
-        border-radius:10px;
-
-        height:42px;
-
-        font-weight:600;
-
-    }
-
-
-    div[data-testid="stMetric"] {
-
-        border-radius:12px;
-
-    }
-
-
-    </style>
-    """,
-    unsafe_allow_html=True
+</style>
+""",
+    unsafe_allow_html=True,
 )
 
-
-
-# =====================================================
+# ==========================================
 # HEADER
-# =====================================================
+# ==========================================
+logo = Image.open("assets/logo.jpg")
 
-st.title(f"📝 {APP_NAME}")
-
-st.caption(
-    f"Version {APP_VERSION}"
-)
-
-st.divider()
-
-
-
-# =====================================================
-# MAIN LAYOUT
-# =====================================================
-
-left, right = st.columns(
-    [1, 1]
-)
-
-
-# =====================================================
-# FORM AREA
-# =====================================================
-
-with left:
-
-    render_form()
-
-
-
-# =====================================================
-# PREVIEW AREA
-# =====================================================
-
-with right:
-
-    render_preview()
-
-
-
-# =====================================================
-# FOOTER BUTTONS
-# =====================================================
-
-st.divider()
-
-
-col1, col2, col3 = st.columns(
-    [1,1,1]
-)
-
+col1, col2 = st.columns([1, 15])
 
 with col1:
-
-    if st.button(
-        "🗑 Clear Form"
-    ):
-
-        reset_form()
-
-        st.rerun()
-
-
+    st.image(logo, width=100)
 
 with col2:
+    st.markdown(f"""
+    <h1 style="
+        margin-bottom:0px;
+        font-size:46px;
+        font-weight:800;
+    ">
+    {APP_NAME}
+    </h1>
 
-    st.empty()
+    <p style="
+        margin-top:-8px;
+        color:gray;
+        font-size:15px;
+    ">
+    Version {APP_VERSION}
+    </p>
+    """, unsafe_allow_html=True)
+# ==========================================
+# LAYOUT
+# ==========================================
 
+left, right = st.columns([1, 1], gap="large")
 
+with left:
+    render_form()
 
-with col3:
-
-    st.caption(
-        "Built with Streamlit"
-    )
+with right:
+    render_preview()

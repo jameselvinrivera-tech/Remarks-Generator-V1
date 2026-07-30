@@ -1,7 +1,7 @@
 """
 helpers.py
 
-Common helper functions used by the Remarks Generator.
+Helper functions for the Remarks Generator.
 """
 
 import streamlit as st
@@ -9,224 +9,78 @@ import streamlit as st
 from config import DEFAULTS
 
 
-# =====================================================
-# SESSION STATE
-# =====================================================
-
-def initialize_session():
-
+def initialize_session_state():
     """
-    Initialize Streamlit session variables.
+    Initialize Streamlit session state with default values.
     """
 
     for key, value in DEFAULTS.items():
-
         if key not in st.session_state:
-
             st.session_state[key] = value
 
+    if "generated" not in st.session_state:
+        st.session_state.generated = ""
 
-
-# =====================================================
-# RESET FORM
-# =====================================================
-
-def reset_form():
-
-    """
-    Reset all fields back to default values.
-    """
-
-    for key, value in DEFAULTS.items():
-
-        st.session_state[key] = value
-
-
-
-# =====================================================
-# CONDITIONAL LOGIC
-# =====================================================
-
-def is_repo_ai():
-
-    return (
-        st.session_state.get("repo_type")
-        == "REPO AI"
-    )
-
-
-def is_endorsed():
-
-    return (
-        st.session_state.get("repo_type")
-        == "Endorsed"
-    )
-
-
-def has_ptp():
-
-    return (
-        st.session_state.get("ptp_payment")
-        == "Yes"
-    )
-
-
-def needs_scanned_address():
-
-    """
-    Scanned Address only appears
-    for REPO AI.
-    """
-
-    return is_repo_ai()
-
-
-
-def needs_informant_name():
-
-    """
-    Informant Name is not required
-    when CLIENT is selected.
-    """
-
-    return (
-        st.session_state.get("informant")
-        in [
-            "COMAKER",
-            "THIRD PARTY"
-        ]
-    )
-
-
-
-def needs_payment_details():
-
-    """
-    Negotiation Type and MOP
-    only appear when PTP/Payment
-    is Yes.
-    """
-
-    return has_ptp()
-
-
-
-# =====================================================
-# VALIDATION
-# =====================================================
-
-def validate():
-
-    """
-    Checks required fields.
-    Returns a list of errors.
-    """
-
-    errors = []
-
-
-    if not st.session_state.remarks.strip():
-
-        errors.append(
-            "Remarks cannot be empty."
-        )
-
-
-    if needs_scanned_address():
-
-        if not st.session_state.scanned_address.strip():
-
-            errors.append(
-                "Scanned Address is required for REPO AI."
-            )
-
-
-    if needs_informant_name():
-
-        if not st.session_state.informant_name.strip():
-
-            errors.append(
-                "Informant Name is required."
-            )
-
-
-    return errors
-
-
-
-# =====================================================
-# DATA PREPARATION
-# =====================================================
 
 def collect_form_data():
-
     """
-    Converts Streamlit session state
-    into dictionary format for generator.
+    Collect all form values from session state.
     """
 
     return {
 
-        "repo_type":
-            st.session_state.repo_type,
+        "repo_type": st.session_state.get("repo_type", ""),
 
-        "ptp_payment":
-            st.session_state.ptp_payment,
+        "ptp_payment": st.session_state.get("ptp_payment", ""),
 
-        "reason_for_delinquency":
-            st.session_state.reason_for_delinquency,
+        "reason_for_delinquency": st.session_state.get(
+            "reason_for_delinquency", ""
+        ),
 
-        "informant":
-            st.session_state.informant,
+        "scanned_address": st.session_state.get(
+            "scanned_address", ""
+        ),
 
-        "informant_name":
-            st.session_state.informant_name,
+        "informant": st.session_state.get(
+            "informant", ""
+        ),
 
-        "identifier":
-            st.session_state.identifier,
+        "informant_name": st.session_state.get(
+            "informant_name", ""
+        ),
 
-        "client_type":
-            st.session_state.client_type,
+        "identifier": st.session_state.get(
+            "identifier", ""
+        ),
 
-        "attribute":
-            st.session_state.attribute,
+        "client_type": st.session_state.get(
+            "client_type", ""
+        ),
 
-        "remarks":
-            st.session_state.remarks,
+        "mode_of_payment": st.session_state.get(
+            "mode_of_payment", ""
+        ),
 
-        "scanned_address":
-            st.session_state.scanned_address,
+        "negotiation_type": st.session_state.get(
+            "negotiation_type", ""
+        ),
 
-        "mode_of_payment":
-            st.session_state.mode_of_payment,
+        "attribute": st.session_state.get(
+            "attribute", ""
+        ),
 
-        "negotiation_type":
-            st.session_state.negotiation_type
+        "remarks": st.session_state.get(
+            "remarks", ""
+        ),
     }
 
 
+def clear_form():
+    """
+    Reset the form to default values.
+    """
 
-# =====================================================
-# TEXT HELPERS
-# =====================================================
+    for key, value in DEFAULTS.items():
+        st.session_state[key] = value
 
-def character_count(text):
-
-    return len(text)
-
-
-
-def clean_text(text):
-
-    if text is None:
-
-        return ""
-
-    return str(text).strip()
-    
-def needs_client_type():
-
-    return (
-        st.session_state.get("repo_type")
-        != "REPO AI"
-    )
+    st.session_state.generated = ""
